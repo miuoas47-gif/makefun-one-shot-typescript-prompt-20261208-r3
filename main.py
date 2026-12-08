@@ -19,6 +19,9 @@ Reuse: fill in [APP], [FEATURES], [STACK]; add [CONSTRAINTS] for extras; for a t
 
 
 def main():
+    # Self-check the competition gate before writing anything.
+    if not (1 <= len(FORMULA) <= 1000 and FORMULA.strip()):
+        raise SystemExit("entry must be 1-1000 characters, not only whitespace")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
